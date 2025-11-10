@@ -57,7 +57,8 @@ import android.widget.Toast;
 @SuppressLint("NewApi")
 public class MainActivity extends Activity implements Camera.FaceDetectionListener{
 	private Handler mHandler;
-	private Button mBtnStart;
+	 private Button mBtnStart;
+     private Button mBtnCapture;
 	private Button mBtnStop;
 	private Button mBtnCancel;
 	private Button mBtnSend;
@@ -71,16 +72,16 @@ public class MainActivity extends Activity implements Camera.FaceDetectionListen
 	SurfaceView sView;
     SurfaceHolder surfaceHodler;
     int screenWidth, screenHeight;
-    // 定义系统所用的照相机
+    
     Camera camera;
-    // 是否存在预览中
+    
     boolean isPreview = false;
     private static final int REQUEST_CODE_SELECT_PIC = 120;  
-    private static final int MAX_FACE_NUM = 5;//最大可以检测出的人脸数量  
-    private int realFaceNum = 0;//实际检测出的人脸数量  
-    private Bitmap bitMap;//选择的图片的Bitmap对象  
-    private boolean hasDetected = false;//标记是否检测到人脸  
-    private Paint paint;//画人脸区域用到的Paint  
+    private static final int MAX_FACE_NUM = 5;//鏈�澶у彲浠ユ娴嬪嚭鐨勪汉鑴告暟閲�  
+    private int realFaceNum = 0;//瀹為檯妫�娴嬪嚭鐨勪汉鑴告暟閲�  
+    private Bitmap bitMap;//閫夋嫨鐨勫浘鐗囩殑Bitmap瀵硅薄  
+    private boolean hasDetected = false;//鏍囪鏄惁妫�娴嬪埌浜鸿劯  
+    private Paint paint;//鐢讳汉鑴稿尯鍩熺敤鍒扮殑Paint  
     private FaceView mFaceView;
     private static int mCameraIndex = 0;
     private float mLeft,mRight,mTop,mBottom;
@@ -99,10 +100,10 @@ public class MainActivity extends Activity implements Camera.FaceDetectionListen
 		init();
 		initTts();
 		//initPaint();
-		DisplayMetrics dm = new DisplayMetrics();//定义DisplayMetrics对象
-	    getWindowManager().getDefaultDisplay().getMetrics(dm);//取得窗口属性
-	    mScreenCenterx = dm.widthPixels/2;//窗口的宽度
-	    mScreenCentery = dm.heightPixels/2; //窗口的高度
+		DisplayMetrics dm = new DisplayMetrics();//瀹氫箟DisplayMetrics瀵硅薄
+	    getWindowManager().getDefaultDisplay().getMetrics(dm);//鍙栧緱绐楀彛灞炴��
+	    mScreenCenterx = dm.widthPixels/2;//绐楀彛鐨勫搴�
+	    mScreenCentery = dm.heightPixels/2; //绐楀彛鐨勯珮搴�
 	}
 	
 	private void initTts()
@@ -119,24 +120,24 @@ public class MainActivity extends Activity implements Camera.FaceDetectionListen
 			{
 				switch (msg.what){
 				case MessageConst.CLIENT_ACTION_START_RECORED:
-					mBtnStart.setText("录音中");
+					mBtnStart.setText("褰曢煶涓�");
 				    break;
 				case MessageConst.CLIENT_ACTION_STOP_RECORED:
-					mBtnStart.setText("识别中");
+					mBtnStart.setText("璇嗗埆涓�");
 					break;
 				case MessageConst.CLIENT_ACTION_CANCEL_RECORED:
-					mBtnStart.setText("开始");
-					//mTextView.setText("已取消");
+					mBtnStart.setText("寮�濮�");
+					//mTextView.setText("宸插彇娑�");
 					break;
 				case MessageConst.CLIENT_ACTION_ON_ERROR:
-					//mTextView.setText("错误代码："+msg.arg1);
-					mBtnStart.setText("开始");
+					//mTextView.setText("閿欒浠ｇ爜锛�"+msg.arg1);
+					mBtnStart.setText("寮�濮�");
 					break;
 				case MessageConst.CLIENT_ACTION_UPDATA_VOLUME:
-					//mTextViewVolume.setText("音量: "+msg.arg1);
+					//mTextViewVolume.setText("闊抽噺: "+msg.arg1);
 					break;
 				case MessageConst.SERVER_ACTION_RETURN_RESULT:
-					mBtnStart.setText("开始");
+					mBtnStart.setText("寮�濮�");
 					try{
 						String message = (String) msg.obj;
 						String input = null;
@@ -174,28 +175,28 @@ public class MainActivity extends Activity implements Camera.FaceDetectionListen
 					float centery = mTop + (mBottom-mTop)/2;
 					String promptString = "";
 					if(centerx<mScreenCenterx && Math.abs(mScreenCenterx-centerx) >100)
-						promptString = "位置偏左,";
+						promptString = "浣嶇疆鍋忓乏,";
 					else if((centerx > mScreenCenterx)&&(Math.abs(centerx -mScreenCenterx)>100))				
-						promptString = "位置偏右,";
+						promptString = "浣嶇疆鍋忓彸,";
 					if((centery < mScreenCentery)&&(Math.abs(mScreenCentery-centery) >200))
 					{
 						if("".equals(promptString))
-							promptString = "位置偏上";
+							promptString = "浣嶇疆鍋忎笂";
 						else
-						    promptString += "并且偏上";
+						    promptString += "骞朵笖鍋忎笂";
 					}
 					else if((centery > mScreenCentery)&&(Math.abs(centery -mScreenCenterx)>200))
 					{
 						if("".equals(promptString))
-							promptString = "位置偏下";
+							promptString = "浣嶇疆鍋忎笅";
 						else
-						    promptString += "并且偏下";
+						    promptString += "骞朵笖鍋忎笅";
 					}
 					if("".equals(promptString))
 					{
-						promptString = "位置已经居中,可以拍照了";
+						promptString = "浣嶇疆宸茬粡灞呬腑,鍙互鎷嶇収浜�";
 						mIsCenter = true;
-						capture();//只要居中就强行拍照
+						capture();//鍙灞呬腑灏卞己琛屾媿鐓�
 					}
 					else
 					{
@@ -233,15 +234,15 @@ public class MainActivity extends Activity implements Camera.FaceDetectionListen
 	private void initView()
 	{
 		 sView = (SurfaceView) findViewById(R.id.sView);
-        // 设置surface不需要自己的维护缓存区
+        // 璁剧疆surface涓嶉渶瑕佽嚜宸辩殑缁存姢缂撳瓨鍖�
         sView.getHolder().setType(SurfaceHolder.SURFACE_TYPE_PUSH_BUFFERS);
-        // 获得SurfaceView的SurfaceHolder
+        // 鑾峰緱SurfaceView鐨凷urfaceHolder
         surfaceHodler = sView.getHolder();
-        // 为srfaceHolder添加一个回调监听器
+        // 涓簊rfaceHolder娣诲姞涓�涓洖璋冪洃鍚櫒
         surfaceHodler.addCallback(new Callback() {
  
             public void surfaceDestroyed(SurfaceHolder arg0) {
-                // 如果camera不为null，释放摄像头
+                // 濡傛灉camera涓嶄负null锛岄噴鏀炬憚鍍忓ご
                 if (camera != null) {
                     if (isPreview)
                         camera.stopPreview();
@@ -251,7 +252,7 @@ public class MainActivity extends Activity implements Camera.FaceDetectionListen
             }
  
             public void surfaceCreated(SurfaceHolder arg0) {
-                // 打开摄像头
+                // 鎵撳紑鎽勫儚澶�
                 initCamera(mCameraIndex);
  
             }
@@ -262,7 +263,8 @@ public class MainActivity extends Activity implements Camera.FaceDetectionListen
           });
        
 		
-		mBtnStart = (Button) findViewById(R.id.btn_start);
+        mBtnCapture = (Button) findViewById(R.id.btn_capture);
+        mBtnStart = (Button) findViewById(R.id.btn_start);
 //		mBtnStop = (Button) findViewById(R.id.btn_stop);
 //		mBtnCancel = (Button) findViewById(R.id.btn_cancel);
 //		mBtnSend = (Button) findViewById(R.id.btn_send);
@@ -271,9 +273,17 @@ public class MainActivity extends Activity implements Camera.FaceDetectionListen
 //		mTextView = (TextView) findViewById(R.id.tv_result);
 //		mTextViewVolume = (TextView) findViewById(R.id.tv_volume);
 				
-		mBtnStart.setOnClickListener(new OnClickListener(){
+        mBtnCapture.setOnClickListener(new OnClickListener() {
 
-			public void onClick(View v) {
+        	 @Override
+             public void onClick(View v) {
+                     capture();
+             }
+     });
+
+     mBtnStart.setOnClickListener(new OnClickListener(){
+
+             public void onClick(View v) {
 				if(mOlamiVoiceRecognizer != null)
 					mOlamiVoiceRecognizer.start();	
 				//capture(v);
@@ -286,8 +296,8 @@ public class MainActivity extends Activity implements Camera.FaceDetectionListen
 //			public void onClick(View v) {
 //				if(mOlamiVoiceRecognizer != null)
 //					mOlamiVoiceRecognizer.stop();	
-//				mBtnStart.setText("开始");
-//				Log.i("led","MusicActivity mBtnStop onclick 开始");
+//				mBtnStart.setText("寮�濮�");
+//				Log.i("led","MusicActivity mBtnStop onclick 寮�濮�");
 //			}			
 //		});
 //		
@@ -306,7 +316,7 @@ public class MainActivity extends Activity implements Camera.FaceDetectionListen
 //			public void onClick(View v) {				
 //				if(mOlamiVoiceRecognizer != null)
 //					mOlamiVoiceRecognizer.sendText(mEditText.getText().toString());					
-//				mInputTextView.setText("输入: "+mEditText.getText());
+//				mInputTextView.setText("杈撳叆: "+mEditText.getText());
 //			}			
 //		});
 //	
@@ -317,31 +327,31 @@ public class MainActivity extends Activity implements Camera.FaceDetectionListen
 	@SuppressLint("NewApi")
 	private void initCamera(int cameraIndex) {
         if (!isPreview) {
-            // 此处默认打开后置摄像头
-            // 通过传入参数可以打开前置摄像头
+            // 姝ゅ榛樿鎵撳紑鍚庣疆鎽勫儚澶�
+            // 閫氳繃浼犲叆鍙傛暟鍙互鎵撳紑鍓嶇疆鎽勫儚澶�
             camera = Camera.open(cameraIndex);
             camera.setDisplayOrientation(90);
         }
         if (!isPreview && camera != null) {
             Camera.Parameters parameters = camera.getParameters();
-            // 设置预览照片的大小
+            // 璁剧疆棰勮鐓х墖鐨勫ぇ灏�
             parameters.setPreviewSize(screenWidth, screenHeight);
-            // 设置预览照片时每秒显示多少帧的最小值和最大值
+            // 璁剧疆棰勮鐓х墖鏃舵瘡绉掓樉绀哄灏戝抚鐨勬渶灏忓�煎拰鏈�澶у��
             //parameters.setPreviewFpsRange(4, 10);
-            // 设置照片的格式
+            // 璁剧疆鐓х墖鐨勬牸寮�
             //parameters.setPictureFormat(ImageFormat.JPEG);
-            // 设置JPG照片的质量
+            // 璁剧疆JPG鐓х墖鐨勮川閲�
             //parameters.set("jpeg-quality", 85);
-            // 设置照片的大小
+            // 璁剧疆鐓х墖鐨勫ぇ灏�
             parameters.setPictureSize(screenWidth, screenHeight);
-            // 通过SurfaceView显示取景画面
+            // 閫氳繃SurfaceView鏄剧ず鍙栨櫙鐢婚潰
             try {
                 camera.setPreviewDisplay(surfaceHodler);
             } catch (IOException e) {
                 // TODO Auto-generated catch block
                 e.printStackTrace();
             }
-            // 开始预览
+            // 寮�濮嬮瑙�
             camera.startPreview();
             int maxNum = parameters.getMaxNumDetectedFaces();
             if (parameters.getMaxNumDetectedFaces() > 1)
@@ -355,12 +365,12 @@ public class MainActivity extends Activity implements Camera.FaceDetectionListen
  
 	@SuppressLint("NewApi")
 	public void capture() {
-        if (camera != null) {
-            
-        	camera.takePicture(new ShutterCallback() {
+		if (camera != null && isPreview) {
+
+            camera.takePicture(new ShutterCallback() {
         		 
 	                public void onShutter() {
-	                    // 按下快门瞬间会执行此处代码
+	                    // 鎸変笅蹇棬鐬棿浼氭墽琛屾澶勪唬鐮�
 	                }
                }, null, new Camera.PictureCallback() {
 	            public void onPictureTaken(byte[] bytes, Camera camera) {
@@ -398,14 +408,14 @@ public class MainActivity extends Activity implements Camera.FaceDetectionListen
 
     	final Bitmap bm = BitmapFactory.decodeByteArray(bytes, 0,  bytes.length);
         
-        // 创建一个位于SD卡上的文件
+        // 鍒涘缓涓�涓綅浜嶴D鍗′笂鐨勬枃浠�
         long time = System.currentTimeMillis();
         String fileName = Environment.getExternalStorageDirectory().toString()+"/"+ time +".jpg";
         File file = new File(fileName);
         FileOutputStream  fileOutStream=null;
         try {
             fileOutStream=new FileOutputStream(file);
-            //把位图输出到指定的文件中
+            //鎶婁綅鍥捐緭鍑哄埌鎸囧畾鐨勬枃浠朵腑
             bm.compress(CompressFormat.JPEG, 100, fileOutStream);
             fileOutStream.close();
         } catch (IOException io) {
@@ -418,7 +428,7 @@ public class MainActivity extends Activity implements Camera.FaceDetectionListen
     	 paint = new Paint();  
          paint.setColor(Color.BLUE);  
          paint.setStrokeWidth(2);  
-         paint.setStyle(Paint.Style.STROKE);//设置话出的是空心方框而不是实心方块  
+         paint.setStyle(Paint.Style.STROKE);//璁剧疆璇濆嚭鐨勬槸绌哄績鏂规鑰屼笉鏄疄蹇冩柟鍧�  
     }*/
 
     
