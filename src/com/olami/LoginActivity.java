@@ -16,8 +16,8 @@ import android.widget.Toast;
 
 public class LoginActivity extends Activity {
 
-    private static final String DEFAULT_USERNAME = "admin";
-    private static final String DEFAULT_PASSWORD = "123456";
+    private static final String DEFAULT_USERNAME = "lzj";
+    private static final String DEFAULT_PASSWORD = "32319500075";
 
     private EditText mUsernameEditText;
     private EditText mPasswordEditText;
@@ -35,7 +35,6 @@ public class LoginActivity extends Activity {
         mPasswordEditText = (EditText) findViewById(R.id.et_password);
         mLoginButton      = (Button)   findViewById(R.id.btn_login);
 
-        // 确保有 DONE 动作
         mPasswordEditText.setImeOptions(EditorInfo.IME_ACTION_DONE);
 
         mPasswordEditText.setOnEditorActionListener(new TextView.OnEditorActionListener() {
@@ -74,7 +73,6 @@ public class LoginActivity extends Activity {
         hideKeyboard();
 
         if (DEFAULT_USERNAME.equals(username) && DEFAULT_PASSWORD.equals(password)) {
-            // TODO: 替换为真实的鉴权逻辑
             launchNext();
         } else {
             Toast.makeText(this, R.string.login_error_hint, Toast.LENGTH_SHORT).show();
@@ -93,8 +91,30 @@ public class LoginActivity extends Activity {
     }
 
     private void launchNext() {
-        Intent intent = new Intent(this, MainActivity.class); // 确保存在 MainActivity
+        Intent intent = new Intent(this, MainActivity.class); 
         startActivity(intent);
         finish();
     }
-}
+    public void onLoginClick(View v){
+    	
+    	TextView show = (TextView) findViewById(R.id.et_username);
+    	show.setText("");
+    	TextView apply = (TextView) findViewById(R.id.et_password);
+    	apply.setText("");
+    	 mUsernameEditText = (EditText) findViewById(R.id.et_username);
+         mPasswordEditText = (EditText) findViewById(R.id.et_password);
+         mLoginButton      = (Button)   findViewById(R.id.btn_login);
+    	String username = mUsernameEditText.getText() != null
+                ? mUsernameEditText.getText().toString().trim() : "";
+        String password = mPasswordEditText.getText() != null
+                ? mPasswordEditText.getText().toString() : "";
+		  
+    	if (DEFAULT_USERNAME.equals(username) && DEFAULT_PASSWORD.equals(password)) {
+            launchNext();
+        } else {
+            Toast.makeText(this, R.string.login_error_hint, Toast.LENGTH_SHORT).show();
+        }
+    }
+    	
+    }
+

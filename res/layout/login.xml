@@ -5,7 +5,8 @@
     android:gravity="center"
     android:orientation="vertical"
     android:padding="24dp">
- <TextView
+
+    <TextView
         android:id="@+id/tv_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -35,6 +36,7 @@
         android:id="@+id/btn_login"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:onClick="onLoginClick"
         android:text="@string/login_button" />
 
 </LinearLayout>

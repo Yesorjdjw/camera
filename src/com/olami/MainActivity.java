@@ -77,8 +77,8 @@ public class MainActivity extends Activity implements Camera.FaceDetectionListen
     
     boolean isPreview = false;
     private static final int REQUEST_CODE_SELECT_PIC = 120;  
-    private static final int MAX_FACE_NUM = 5;//鏈�澶у彲浠ユ娴嬪嚭鐨勪汉鑴告暟閲�  
-    private int realFaceNum = 0;//瀹為檯妫�娴嬪嚭鐨勪汉鑴告暟閲�  
+    private static final int MAX_FACE_NUM = 5;//
+    private int realFaceNum = 0;//
     private Bitmap bitMap;//閫夋嫨鐨勫浘鐗囩殑Bitmap瀵硅薄  
     private boolean hasDetected = false;//鏍囪鏄惁妫�娴嬪埌浜鸿劯  
     private Paint paint;//鐢讳汉鑴稿尯鍩熺敤鍒扮殑Paint  
@@ -100,10 +100,10 @@ public class MainActivity extends Activity implements Camera.FaceDetectionListen
 		init();
 		initTts();
 		//initPaint();
-		DisplayMetrics dm = new DisplayMetrics();//瀹氫箟DisplayMetrics瀵硅薄
-	    getWindowManager().getDefaultDisplay().getMetrics(dm);//鍙栧緱绐楀彛灞炴��
-	    mScreenCenterx = dm.widthPixels/2;//绐楀彛鐨勫搴�
-	    mScreenCentery = dm.heightPixels/2; //绐楀彛鐨勯珮搴�
+		DisplayMetrics dm = new DisplayMetrics();
+	    getWindowManager().getDefaultDisplay().getMetrics(dm);
+	    mScreenCenterx = dm.widthPixels/2;
+	    mScreenCentery = dm.heightPixels/2; 
 	}
 	
 	private void initTts()
